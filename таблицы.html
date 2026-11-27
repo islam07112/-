@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню кофейни</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: rgb(219, 148, 61);
+            margin-top: 0;
+        }
+
+        
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .menu-table th,
+        .menu-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .menu-table img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .menu-table ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px; 
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"] {
+            background-color: rgb(219, 148, 61);
+            color: #fff;
+        }
+
+        input[type="reset"] {
+            background-color: #e0e0e0;
+        }
+
+        
+        @media (max-width: 650px) {
+            body {
+                padding: 8px;
+            }
+
+            .container {
+                padding: 14px;
+            }
+
+            
+            .menu-table thead {
+                display: none; 
+            }
+
+            .menu-table,
+            .menu-table tbody,
+            .menu-table tfoot,
+            .menu-table tr,
+            .menu-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .menu-table tr {
+                background: #fff;
+                border: 1px solid #e5e5e5;
+                border-radius: 10px;
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+
+            .menu-table td {
+                border: none;
+                padding: 4px 0;
+            }
+
+            
+            .menu-table td[data-label]::before {
+                content: attr(data-label) ": ";
+                font-weight: bold;
+                color: #555;
+            }
+
+            .menu-table img {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 6px;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section id="menu">
+            <h2>Наше меню</h2>
+            <table class="menu-table">
+                <thead>
+                    <tr>
+                        <th>Фото</th>
+                        <th>Название</th>
+                        <th>Описание</th>
+                        <th>Объем</th>
+                        <th>Цена</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img src="image_эспрессо.png" alt="Эспрессо"></td>
+                        <td data-label="Название"><strong>Эспрессо</strong></td>
+                        <td data-label="Описание">Насыщенный крепкий кофе для быстрого пробуждения</td>
+                        <td data-label="Объем">40 мл</td>
+                        <td data-label="Цена">70 руб.</td>
+                    </tr>
+                    <tr>
+                        <td><img src="image_капучиног.png" alt="Капучино"></td>
+                        <td data-label="Название"><strong>Капучино</strong></td>
+                        <td data-label="Описание">Напиток на основе эспрессо с добавлением подогретого молока и высокой молочной пенки.</td>
+                        <td data-label="Объем">40 мл</td>
+                        <td data-label="Цена">65 руб.</td>
+                    </tr>
+                    <tr>
+                        <td><img src="image_американо.png" alt="Американо"></td>
+                        <td data-label="Название"><strong>Американо</strong></td>
+                        <td data-label="Описание">Эспрессо, разбавленный горячей водой (в пропорции примерно от 1:1 до 1:4).</td>
+                        <td data-label="Объем">40 мл</td>
+                        <td data-label="Цена">65 руб.</td>
+                    </tr>
+                    <tr>
+                        <td><img src="image_латте.png" alt="Латте"></td>
+                        <td data-label="Название"><strong>Латте</strong></td>
+                        <td data-label="Описание">Больший по объему напиток (250–300 мл), состоящий из эспрессо, большого количества взбитого молока и тонкого слоя пены.</td>
+                        <td data-label="Объем">300 мл</td>
+                        <td data-label="Цена">85 руб.</td>
+                    </tr>
+                    <tr>
+                        <td><img src="image_Раф.png" alt="Раф"></td>
+                        <td data-label="Название"><strong>Раф</strong></td>
+                        <td data-label="Описание">Эспрессо, взбитый со сливками и ванильным сахаром или сиропом.</td>
+                        <td data-label="Объем">40 мл</td>
+                        <td data-label="Цена">70 руб.</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td></td>
+                        <td data-label="Дополнительно"><strong>Сиропы на выбор</strong></td>
+                        <td>
+                            <ul>
+                                <li>Карамельный</li>
+                                <li>Шоколадный</li>
+                                <li>Ореховый</li>
+                                <li>Банановый</li>
+                                <li>Кокосовый</li>
+                            </ul>
+                        </td>
+                        <td data-label="Объем">5 мл</td>
+                        <td data-label="Цена">40 руб.</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <section id="feedback">
+            <h2>Задайте свой вопрос</h2>
+            <form action="" class="feedback-form">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" placeholder="Иван">
+                </div>
+
+                <div class="form-group">
+                    <span>К какой возрастной группе вы относитесь?</span>
+                    <div class="radio-group">
+                        <label><input type="radio" name="age" value="Меньше 18"> &lt; 18 лет</label>
+                        <label><input type="radio" name="age" value="18-29"> 18-29 лет</label>
+                        <label><input type="radio" name="age" value="30-50"> 30-50 лет</label>
+                        <label><input type="radio" name="age" value="Больше 50"> &gt; 50 лет</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Сколько чашек кофе вы выпиваете в неделю?</label>
+                    <input type="number" id="quantity" name="quantity" placeholder="5">
+                </div>
+
+                <div class="form-group">
+                    <label for="type">О чем ваш вопрос?</label>
+                    <select id="type" name="type">
+                        <option>Про наше кафе</option>
+                        <option>О сортах кофе</option>
+                        <option>О ценах и объемах</option>
+                        <option>Другое</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Напишите свой вопрос</label>
+                    <textarea id="message" name="message"></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <input type="reset" value="Очистить">
+                    <input type="submit" value="Задать вопрос">
+                </div>
+            </form>
+        </section>
+    </div>
+</body>
+</html>
+
